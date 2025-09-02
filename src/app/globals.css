@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+
+:root {
+  --foreground-rgb: 43, 43, 43;
+  --background-start-rgb: 250, 247, 240;
+  --background-end-rgb: 244, 241, 232;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  font-family: 'Crimson Text', Georgia, serif;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))
+    )
+    rgb(var(--background-start-rgb));
+}
+
+.book-perspective {
+  perspective: 1200px;
+  perspective-origin: center center;
+}
+
+.page-3d {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.page-flip-enter {
+  transform: rotateY(-90deg);
+}
+
+.page-flip-enter-active {
+  transform: rotateY(0deg);
+  transition: transform 0.6s ease-in-out;
+}
+
+.page-flip-exit {
+  transform: rotateY(0deg);
+}
+
+.page-flip-exit-active {
+  transform: rotateY(90deg);
+  transition: transform 0.6s ease-in-out;
+}
+
+.book-shadow {
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.15));
+}
+
+.page-shadow {
+  box-shadow: 
+    inset 0 0 40px rgba(0, 0, 0, 0.05),
+    0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.text-shadow {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f4f1e8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #8b4513;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a0522d;
+}
+
+/* Ensure smooth animations */
+.animate-book-open {
+  animation: bookOpen 1.2s ease-out;
+}
+
+@keyframes bookOpen {
+  0% {
+    transform: scale(0.9) rotateX(15deg);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1) rotateX(0deg);
+    opacity: 1;
+  }
+}
